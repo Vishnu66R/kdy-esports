@@ -1,8 +1,18 @@
 {
   "name": "kdyesports",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kdy-esports-db",
+      "database_id": "6d2be852-1af3-4ea9-82bd-149c0fe43d3e"
+    }
+  ]
 }

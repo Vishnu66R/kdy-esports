@@ -1,0 +1,682 @@
+/* Tournament System — KDY Matte Black (#0B0B0E), Champagne Gold (#D4AF37), Royal Crimson (#C8102E) */
+
+.kdy-tournaments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.kdy-empty-card {
+  max-width: 420px;
+  margin-top: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  background: linear-gradient(160deg, rgba(20, 20, 25, 0.75) 0%, rgba(11, 11, 14, 0.9) 100%);
+  border: 1px dashed #2e2e38;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  color: #9a9a9a;
+  font-size: 0.95rem;
+}
+
+.kdy-tcard {
+  position: relative;
+  background: linear-gradient(160deg, #141419 0%, #0b0b0e 100%);
+  border: 1px solid #26262e;
+  border-top: 3px solid #d4af37;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  padding: 1.5rem;
+  text-align: left;
+  width: 100%;
+  color: #f2f2f2;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kdy-tcard:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.12);
+}
+
+.kdy-tcard.is-full {
+  border-top-color: #c8102e;
+}
+
+.kdy-tcard-poster-wrap {
+  margin: -1.5rem -1.5rem 1.15rem;
+  aspect-ratio: 4 / 3;
+  background: #08080b;
+  border-bottom: 1px solid #26262e;
+  overflow: hidden;
+}
+
+.kdy-tcard-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.kdy-tcard:hover .kdy-tcard-poster {
+  transform: scale(1.03);
+}
+
+.kdy-tcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.kdy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+}
+
+.kdy-pill-trial {
+  background: rgba(212, 175, 55, 0.14);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.kdy-pill-open {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.kdy-pill-full,
+.kdy-pill-closed {
+  background: rgba(200, 16, 46, 0.18);
+  color: #ff6b81;
+  border: 1px solid rgba(200, 16, 46, 0.5);
+}
+
+.kdy-tcard-title {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.kdy-tcard-sub {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.kdy-progress-wrap {
+  margin-top: 0.5rem;
+}
+
+.kdy-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 0.45rem;
+  color: #d4d4d8;
+}
+
+.kdy-progress-header strong {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  color: #d4af37;
+}
+
+.kdy-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #1c1c22;
+  border: 1px solid #2c2c35;
+  overflow: hidden;
+}
+
+.kdy-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37 0%, #cfa349 100%);
+  transition: width 0.35s ease;
+}
+
+.kdy-progress-fill.is-full {
+  background: linear-gradient(90deg, #c8102e 0%, #b5122b 100%);
+}
+
+.kdy-tcard-footer {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #2a2a32;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #d4af37;
+  font-family: "Chakra Petch", Arial, sans-serif;
+}
+
+/* Skeleton & Error Card */
+.kdy-tcard-skeleton {
+  cursor: default;
+  min-height: 220px;
+}
+
+.kdy-skel-line {
+  height: 14px;
+  background: linear-gradient(90deg, #17171d 25%, #23232c 50%, #17171d 75%);
+  background-size: 200% 100%;
+  animation: kdyShimmer 1.4s infinite linear;
+  margin-bottom: 0.85rem;
+}
+
+@keyframes kdyShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.kdy-error-box {
+  background: rgba(200, 16, 46, 0.12);
+  border: 1px solid #c8102e;
+  padding: 1rem 1.25rem;
+  color: #ffd5dc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Modal Backdrop & Shell */
+.kdy-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 8, 10, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.kdy-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0b0b0e;
+  border: 1px solid #2b2b34;
+  border-top: 3px solid #d4af37;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  padding: 1.5rem;
+  color: #f2f2f2;
+}
+
+.kdy-modal.kdy-modal-wide {
+  max-width: 920px;
+}
+
+.kdy-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #23232a;
+}
+
+.kdy-modal-title {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.kdy-close-btn {
+  background: #16161c;
+  border: 1px solid #2f2f39;
+  color: #d4d4d8;
+  width: 36px;
+  height: 36px;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.kdy-close-btn:hover {
+  border-color: #c8102e;
+  background: #c8102e;
+  color: #fff;
+}
+
+/* Details Grid */
+.kdy-modal-poster-wrap {
+  margin-bottom: 1.25rem;
+  border: 1px solid #26262e;
+  background: #08080b;
+  overflow: hidden;
+  max-height: 260px;
+}
+
+.kdy-modal-poster-wrap.kdy-modal-poster-compact {
+  max-height: 150px;
+  margin-bottom: 1rem;
+}
+
+.kdy-modal-poster {
+  width: 100%;
+  height: 100%;
+  max-height: inherit;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.kdy-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.kdy-detail-item {
+  background: #121217;
+  border: 1px solid #22222b;
+  padding: 0.75rem 0.9rem;
+}
+
+.kdy-detail-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9a9aa6;
+  margin-bottom: 0.2rem;
+}
+
+.kdy-detail-value {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-weight: 600;
+  color: #f4f4f5;
+  font-size: 0.98rem;
+}
+
+.kdy-rules-box {
+  background: #111116;
+  border-left: 3px solid #d4af37;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  color: #d4d4d8;
+  font-size: 0.95rem;
+}
+
+.kdy-rules-box strong {
+  display: block;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  color: #d4af37;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Action Buttons */
+.kdy-actions-row {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 359px) {
+  .kdy-actions-row {
+    flex-direction: column;
+  }
+}
+
+.kdy-btn-gold,
+.kdy-btn-outline,
+.kdy-btn-crimson {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 0.8rem 1.25rem;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.kdy-btn-gold {
+  flex: 1;
+  background: linear-gradient(135deg, #d4af37 0%, #cfa349 100%);
+  color: #08080a;
+}
+
+.kdy-btn-gold:hover:not(:disabled) {
+  background: #e5c158;
+}
+
+.kdy-btn-gold:disabled {
+  background: #2b2b33;
+  color: #8b8b96;
+  cursor: not-allowed;
+}
+
+.kdy-btn-outline {
+  flex: 1;
+  background: #121217;
+  color: #d4af37;
+  box-shadow: inset 0 0 0 1.5px #d4af37;
+}
+
+.kdy-btn-outline:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.kdy-btn-crimson {
+  background: #c8102e;
+  color: #ffffff;
+}
+
+.kdy-btn-crimson:hover:not(:disabled) {
+  background: #b5122b;
+}
+
+.kdy-btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+/* Form Styles */
+.kdy-form-banner-error {
+  background: rgba(200, 16, 46, 0.16);
+  border: 1px solid #c8102e;
+  color: #ffd5dc;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.kdy-form-section {
+  background: #101015;
+  border: 1px solid #22222a;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kdy-form-section-title {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d4af37;
+  margin-bottom: 0.85rem;
+}
+
+.kdy-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .kdy-field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kdy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kdy-field label {
+  font-size: 0.82rem;
+  color: #d4d4d8;
+  font-weight: 500;
+}
+
+.kdy-field input {
+  background: #08080a;
+  border: 1px solid #2d2d37;
+  color: #f4f4f5;
+  padding: 0.62rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.kdy-field input:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.kdy-field input.has-error {
+  border-color: #c8102e;
+}
+
+.kdy-field-error {
+  color: #ff6b81;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.kdy-sub-toggle {
+  background: none;
+  border: 1px dashed #3b3b47;
+  color: #d4af37;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kdy-sub-toggle:hover {
+  border-color: #d4af37;
+}
+
+.kdy-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+
+.kdy-checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  accent-color: #d4af37;
+  flex-shrink: 0;
+}
+
+.kdy-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(8, 8, 10, 0.3);
+  border-top-color: #08080a;
+  border-radius: 50%;
+  animation: kdySpin 0.7s linear infinite;
+}
+
+@keyframes kdySpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Confirmation Card */
+.kdy-confirm-card {
+  background: linear-gradient(160deg, #131319 0%, #0a0a0d 100%);
+  border: 1px solid #d4af37;
+  padding: 1.35rem;
+  text-align: center;
+}
+
+.kdy-reg-code-box {
+  background: #08080a;
+  border: 1px dashed #d4af37;
+  padding: 0.85rem 1rem;
+  margin: 1rem auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.kdy-reg-code {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #d4af37;
+  letter-spacing: 0.08em;
+}
+
+/* Live Teams Panel */
+.kdy-live-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #121217;
+  border: 1px solid #24242d;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.86rem;
+}
+
+.kdy-live-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kdy-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  padding: 0.18rem 0.6rem;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.kdy-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: kdyPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes kdyPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.kdy-reconnecting {
+  color: #fbbf24;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kdy-teams-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #23232c;
+}
+
+.kdy-teams-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.kdy-teams-table th {
+  background: #14141a;
+  color: #d4af37;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #2a2a33;
+  white-space: nowrap;
+}
+
+.kdy-teams-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #1d1d24;
+  color: #e4e4e7;
+  vertical-align: middle;
+}
+
+.kdy-teams-table tr:hover td {
+  background: #121218;
+}
+
+.kdy-teams-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kdy-team-mcard {
+  background: #111116;
+  border: 1px solid #24242d;
+  border-left: 3px solid #d4af37;
+  padding: 0.85rem 1rem;
+}
+
+@media (max-width: 720px) {
+  .kdy-teams-table-wrap {
+    display: none;
+  }
+  .kdy-teams-mobile {
+    display: flex;
+  }
+}
+
+.kdy-empty-state {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  background: #101015;
+  border: 1px dashed #2d2d37;
+  color: #a1a1aa;
+}

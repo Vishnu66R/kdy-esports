@@ -17,10 +17,17 @@ nav a.cta{background:var(--red);color:#fff;padding:.4rem 1.2rem;clip-path:polygo
 .menu{display:none;background:none;border:1px solid var(--grey);color:var(--white);padding:.4rem .7rem;cursor:pointer}
 .hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:4rem 1.5rem;position:relative;overflow:hidden;
 background:linear-gradient(115deg,transparent 52%,rgba(200,16,46,.22) 52%,rgba(200,16,46,.22) 58%,transparent 58%),linear-gradient(115deg,transparent 62%,rgba(212,167,58,.14) 62%,rgba(212,167,58,.14) 64%,transparent 64%),radial-gradient(circle at 50% 40%,rgba(40,40,40,.9),transparent 70%)}
-.hero h1{font-size:clamp(3.5rem,13vw,9rem);line-height:.9;font-weight:700;text-shadow:0 0 60px rgba(212,167,58,.25)}
-.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.hero-inner{display:flex;flex-direction:column;align-items:center}
+.herologo{width:min(370px,64vw);height:auto;display:block;margin:0 auto;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%)}
+.hero-title{font-size:clamp(2.5rem,6.8vw,4.85rem);line-height:1;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:.35rem 0 .75rem;filter:drop-shadow(0 4px 18px rgba(0,0,0,.85)) drop-shadow(0 0 24px rgba(200,16,46,.22))}
+.hero-kdy,.hero-esports{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-kdy{background-image:linear-gradient(175deg,#fff4c2 0%,#f5cf5e 22%,#d4a73a 48%,#8c6512 72%,#f2cc63 100%)}
+.hero-esports{background-image:linear-gradient(175deg,#ffe2c4 0%,#f0b94b 18%,#e0243c 44%,#9e0b22 70%,#d4a73a 100%)}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:.75rem;width:min(320px,70vw);margin:.5rem auto .75rem}
+.hero-divider-line{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--red),var(--gold))}
+.hero-divider-line:last-child{background:linear-gradient(90deg,var(--gold),var(--red),transparent)}
+.hero-divider-diamond{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#fff2b2,var(--gold) 50%,var(--red));box-shadow:0 0 10px rgba(212,167,58,.6)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.herologo{width:min(480px,78vw);height:auto;display:block;margin:0 auto;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%)}
 .hero p{color:var(--ash);max-width:34rem;margin:.5rem auto 1.75rem;font-size:1.15rem}
 .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;padding:.85rem 2rem;font-weight:700;background:var(--red);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .2s}
